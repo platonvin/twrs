@@ -20,9 +20,7 @@ fn basic_usage() {
 
 #[test]
 #[should_panic(expected = "Shade not found")]
-fn runtime() {
-    let _ = twrs::blue(404);
-}
+fn runtime() { let _ = twrs::blue(404); }
 
 #[test]
 fn compile_time() {
