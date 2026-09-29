@@ -19,6 +19,11 @@ fn basic_usage() {
 }
 
 #[test]
+// Cranelift cannot catch panics, so #[should_panic] crashes the harness instead of passing
+#[cfg_attr(
+    codegen_backend_cranelift,
+    ignore = "panic-catching is unsupported under Cranelift"
+)]
 #[should_panic(expected = "Shade not found")]
 fn runtime() { let _ = twrs::blue(404); }
 
